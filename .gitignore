@@ -1,0 +1,18 @@
+# Machine-specific Windows shortcut (regenerate locally via build.ps1)
+*.lnk
+
+# Build outputs / temporary files
+*.dll
+*.exe
+*.pdb
+bin/
+obj/
+*.tmp
+*.log
+
+# OS / editor metadata
+Thumbs.db
+desktop.ini
+.DS_Store
+.vs/
+.vscode/

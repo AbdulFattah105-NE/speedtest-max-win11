@@ -176,7 +176,7 @@ Remove-Item $tmpDll -Force -ErrorAction SilentlyContinue
 Write-Host "3. Creating portable .bat launcher & local .lnk shortcut..."
 $ps1Path = Join-Path $root "SpeedTestMax.ps1"
 $batPath = Join-Path $root "Buka-SpeedTest-Max.bat"
-"@echo off`r`nstart `"`" /B powershell.exe -STA -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"%~dp0SpeedTestMax.ps1`"`r`n" | Set-Content -Path $batPath -Encoding ASCII
+"@echo off`r`ncd /d `"%~dp0`"`r`nstart `"`" /MIN powershell.exe -STA -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"%~dp0SpeedTestMax.ps1`"`r`n" | Set-Content -Path $batPath -Encoding ASCII
 
 $lnkPath = Join-Path $root "SpeedTest Max.lnk"
 $ws = New-Object -ComObject WScript.Shell

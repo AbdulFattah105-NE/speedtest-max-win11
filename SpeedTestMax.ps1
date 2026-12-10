@@ -52,8 +52,14 @@ if ($results.Errors.HasErrors) {
     exit 1
 }
 
-$asm = $results.CompiledAssembly
-$progType = $asm.GetType("SpeedTestMax.Program")
-$runMethod = $progType.GetMethod("RunFromPowerShell")
-$invokeArgs = [object[]]@([string]$scriptPath, [string]$icoPath)
-$runMethod.Invoke($null, $invokeArgs)
+try {
+    $asm = $results.CompiledAssembly
+    $progType = $asm.GetType("SpeedTestMax.Program")
+    $runMethod = $progType.GetMethod("RunFromPowerShell")
+    $invokeArgs = [object[]]@([string]$scriptPath, [string]$icoPath)
+    $runMethod.Invoke($null, $invokeArgs)
+} catch {
+    $msg = if ($_.Exception.InnerException) { $_.Exception.InnerException.ToString() } else { $_.Exception.ToString() }
+    [System.Windows.MessageBox]::Show("Gagal menjalankan SpeedTest Max:`r`n$msg", "SpeedTest Max", "OK", "Error") | Out-Null
+    exit 1
+}

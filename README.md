@@ -21,12 +21,11 @@ Aplikasi desktop **Speedtest multi-stream + Live Network Monitor ala Windows 11 
 
 ### Cara 1 — Download ZIP (paling mudah)
 1. Klik **`<> Code`** → **`Download ZIP`** (atau [unduh langsung ZIP `main`](https://github.com/AbdulFattah105-NE/speedtest-max-win11/archive/refs/heads/main.zip)).
-2. **Ekstrak** file ZIP (`Extract All...`) — jangan dijalankan dari dalam ZIP dan jangan memisahkan folder `src/`.
+2. *(Disarankan di Windows 11)* Klik kanan file `.zip` hasil unduhan → **Properties** → centang **Unblock** (jika ada) → **Apply** → **OK**.
 3. **Ekstrak** file ZIP (`Extract All...`) — **jangan** dijalankan langsung dari dalam ZIP dan **jangan** memisahkan folder `src/`.
 4. Buka folder hasil ekstrak, lalu klik dua kali **`Buka-SpeedTest-Max`** (*Windows Batch File*, ikon roda gigi).
    - **Tunggu ~1–2 detik** saat pertama dibuka (aplikasi dikompilasi dulu di memori).
    - *(Jika muncul Windows SmartScreen, klik **More info** → **Run anyway**.)*
-   - *(Disarankan di Windows 11: sebelum ekstrak, klik kanan file `.zip` → **Properties** → centang **Unblock** → **Apply** → **OK**.)*
    - *(Klik dua kali **`Buat-Shortcut`** sekali jika ingin membuat shortcut ikon **`SpeedTest Max`** otomatis di PC kamu.)*
 
 > **Jika file `.bat` tetap diblokir Smart App Control / antivirus:** klik kanan area kosong di dalam folder hasil ekstrak → **Open in Terminal**, lalu jalankan:

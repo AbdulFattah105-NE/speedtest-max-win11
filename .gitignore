@@ -1,5 +1,6 @@
-# Machine-specific Windows shortcut (regenerate locally via build.ps1)
+# Ignore other machine-specific shortcuts, but keep the portable app shortcut
 *.lnk
+!SpeedTest Max.lnk
 
 # Build outputs / temporary files
 *.dll

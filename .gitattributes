@@ -6,3 +6,4 @@
 *.manifest text eol=crlf
 *.ico binary
 *.png binary
+*.lnk binary

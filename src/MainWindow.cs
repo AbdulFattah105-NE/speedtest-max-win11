@@ -27,6 +27,7 @@ namespace SpeedTestMax
         private bool _sidebarExpanded = true;
         private ColumnDefinition _sidebarCol;
         private TextBlock _lblBrand;
+        private Border _watermarkBadge;
         private Border _livePill;
         private TextBlock _pillSsid, _pillRates;
         private TextBlock _pinLabel;
@@ -169,6 +170,32 @@ namespace SpeedTestMax
             navStack.Children.Add(new Border { Height = 1, Background = Theme.B_BorderSoft, Margin = new Thickness(8, 8, 8, 8) });
             AddNavItem(navStack, "Optimizer", "\uE945", "Geber Wi-Fi", Theme.C_Amber);
             AddNavItem(navStack, "History", "\uE81C", "Riwayat Tes", null);
+
+            // Subtle developer watermark below Riwayat Tes
+            TextBlock wmText = new TextBlock
+            {
+                FontSize = 11,
+                FontFamily = Theme.UiFont,
+                TextAlignment = TextAlignment.Center,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis
+            };
+            wmText.Inlines.Add(new System.Windows.Documents.Run("dev by ") { Foreground = Theme.Freeze(Color.FromRgb(0x78, 0x82, 0x8E)) });
+            wmText.Inlines.Add(new System.Windows.Documents.Run("Abdul Fattah") { Foreground = Theme.Freeze(Color.FromRgb(0x9C, 0xCA, 0xE8)), FontWeight = FontWeights.SemiBold });
+
+            _watermarkBadge = new Border
+            {
+                Background = Theme.Freeze(Color.FromRgb(0x18, 0x1A, 0x20)),
+                BorderBrush = Theme.B_BorderSoft,
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(6),
+                Margin = new Thickness(4, 14, 4, 0),
+                Padding = new Thickness(8, 6, 8, 6),
+                IsHitTestVisible = false,
+                Child = wmText
+            };
+            navStack.Children.Add(_watermarkBadge);
+
             Grid.SetRow(navStack, 2);
             sideGrid.Children.Add(navStack);
 
@@ -325,6 +352,8 @@ namespace SpeedTestMax
             _sidebarExpanded = !_sidebarExpanded;
             _sidebarCol.Width = new GridLength(_sidebarExpanded ? 216 : 56);
             _lblBrand.Visibility = _sidebarExpanded ? Visibility.Visible : Visibility.Collapsed;
+            if (_watermarkBadge != null)
+                _watermarkBadge.Visibility = _sidebarExpanded ? Visibility.Visible : Visibility.Collapsed;
             _livePill.Visibility = _sidebarExpanded ? Visibility.Visible : Visibility.Collapsed;
             _pinLabel.Visibility = _sidebarExpanded ? Visibility.Visible : Visibility.Collapsed;
             foreach (NavItem ni in _navItems.Values)
